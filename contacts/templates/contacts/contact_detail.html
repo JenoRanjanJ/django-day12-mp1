@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ contact.name }} - Contact Details{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 mx-auto">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h2 class="mb-0">Contact Details</h2>
+            </div>
+            <div class="card-body">
+                <div class="row mb-4">
+                    <div class="col-md-4 text-center">
+                        <div class="contact-avatar mb-3">
+                            <div class="avatar-circle bg-secondary text-white d-flex align-items-center justify-content-center mx-auto" style="width: 100px; height: 100px; border-radius: 50%; font-size: 2.5rem;">
+                                {{ contact.name|first|upper }}
+                            </div>
+                        </div>
+                        <h3>{{ contact.name }}</h3>
+                    </div>
+                    <div class="col-md-8">
+                        <div class="contact-info">
+                            <div class="info-item mb-3">
+                                <strong>Email:</strong>
+                                <a href="mailto:{{ contact.email }}">{{ contact.email }}</a>
+                            </div>
+                            <div class="info-item mb-3">
+                                <strong>Phone:</strong>
+                                <a href="tel:{{ contact.phone }}">{{ contact.phone }}</a>
+                            </div>
+                            <div class="info-item mb-3">
+                                <strong>Address:</strong>
+                                <p class="mb-0">{{ contact.address|linebreaksbr|default:"No address provided" }}</p>
+                            </div>
+                            <div class="info-item">
+                                <strong>Added on:</strong>
+                                <span>{{ contact.created_at|date:"F j, Y" }}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="d-flex gap-2">
+                    <a href="{% url 'contact_edit' contact.pk %}" class="btn btn-warning">Edit Contact</a>
+                    <a href="{% url 'contact_delete' contact.pk %}" class="btn btn-danger">Delete Contact</a>
+                    <a href="{% url 'contact_list' %}" class="btn btn-secondary">Back to Contacts</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
